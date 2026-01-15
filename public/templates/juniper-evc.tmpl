@@ -1,0 +1,5 @@
+set interfaces {{interfaceName}} unit {{unitId}} vlan-id {{vlanId}}
+set interfaces {{interfaceName}} unit {{unitId}} family ethernet-switching
+{{#if description}}set interfaces {{interfaceName}} description "{{description}}"
+{{/if}}set class-of-service interfaces {{interfaceName}} unit {{unitId}} shaping-rate {{bandwidthMbps}}m
+set services evc {{serviceName}} interface {{interfaceName}} unit {{unitId}}

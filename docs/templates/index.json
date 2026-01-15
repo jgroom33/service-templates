@@ -1,0 +1,6 @@
+{
+  "templates": [
+    "cisco-ethernet",
+    "juniper-evc"
+  ]
+}

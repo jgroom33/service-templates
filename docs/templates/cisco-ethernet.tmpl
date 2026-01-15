@@ -1,0 +1,14 @@
+! Service {{serviceName}}
+!
+vlan {{vlanId}}
+ name {{serviceName}}
+!
+interface {{interfaceName}}
+{{#if description}} description {{description}}
+{{/if}} switchport
+ switchport mode access
+ switchport access vlan {{vlanId}}
+ speed {{speed}}
+ no shutdown
+!
+end

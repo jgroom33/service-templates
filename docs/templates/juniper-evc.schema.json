@@ -1,0 +1,58 @@
+{
+  "id": "juniper-evc",
+  "name": "Juniper Ethernet Service",
+  "description": "Junos-style service with interface unit and shaping rate.",
+  "fileName": "juniper-evc",
+  "fileExtension": "conf",
+  "fileNameField": "serviceName",
+  "fields": [
+    {
+      "key": "serviceName",
+      "label": "Service name",
+      "type": "text",
+      "required": true,
+      "placeholder": "EVC-2002"
+    },
+    {
+      "key": "interfaceName",
+      "label": "Interface",
+      "type": "text",
+      "required": true,
+      "placeholder": "ge-0/0/1"
+    },
+    {
+      "key": "unitId",
+      "label": "Unit ID",
+      "type": "number",
+      "required": true,
+      "min": 0,
+      "max": 16384,
+      "default": 100
+    },
+    {
+      "key": "vlanId",
+      "label": "VLAN ID",
+      "type": "number",
+      "required": true,
+      "min": 1,
+      "max": 4094,
+      "default": 100
+    },
+    {
+      "key": "bandwidthMbps",
+      "label": "Bandwidth (Mbps)",
+      "type": "number",
+      "required": true,
+      "min": 10,
+      "step": 10,
+      "default": 100
+    },
+    {
+      "key": "description",
+      "label": "Description",
+      "type": "text",
+      "required": false,
+      "placeholder": "Customer service"
+    }
+  ]
+}

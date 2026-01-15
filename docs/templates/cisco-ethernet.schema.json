@@ -1,0 +1,61 @@
+{
+  "id": "cisco-ethernet",
+  "name": "Cisco Ethernet Service",
+  "description": "IOS-style L2 service with VLAN access configuration.",
+  "fileName": "cisco-evc",
+  "fileExtension": "cfg",
+  "fileNameField": "serviceName",
+  "fields": [
+    {
+      "key": "serviceName",
+      "label": "Service name",
+      "type": "text",
+      "required": true,
+      "placeholder": "EVC-1001"
+    },
+    {
+      "key": "interfaceName",
+      "label": "Interface",
+      "type": "text",
+      "required": true,
+      "placeholder": "GigabitEthernet0/0/1"
+    },
+    {
+      "key": "description",
+      "label": "Description",
+      "type": "text",
+      "required": false,
+      "placeholder": "Customer uplink"
+    },
+    {
+      "key": "vlanId",
+      "label": "VLAN ID",
+      "type": "number",
+      "required": true,
+      "min": 1,
+      "max": 4094,
+      "default": 100
+    },
+    {
+      "key": "speed",
+      "label": "Interface speed",
+      "type": "select",
+      "required": true,
+      "options": [
+        {
+          "value": "1000",
+          "label": "1G"
+        },
+        {
+          "value": "10000",
+          "label": "10G"
+        },
+        {
+          "value": "100000",
+          "label": "100G"
+        }
+      ],
+      "default": "10000"
+    }
+  ]
+}
