@@ -113,8 +113,18 @@ let statusTimerId = null
 const STATUS_TIMEOUT_MS = 3000
 const baseUrl = import.meta.env.BASE_URL || '/'
 const normalizedBaseUrl = baseUrl.endsWith('/') ? baseUrl : `${baseUrl}/`
+const INLINE_TEMPLATE_GLOBAL = '__SERVICE_TEMPLATES__'
 
 const withBaseUrl = (path) => `${normalizedBaseUrl}${path.replace(/^\//, '')}`
+
+const getEmbeddedTemplates = () => {
+  if (typeof window === 'undefined') {
+    return []
+  }
+
+  const embeddedTemplates = window[INLINE_TEMPLATE_GLOBAL]
+  return Array.isArray(embeddedTemplates) ? embeddedTemplates : []
+}
 
 const isEmptyValue = (value) =>
   value === null ||
@@ -153,6 +163,13 @@ const fetchTemplateAsset = async (url, type, errorMessage) => {
 
 const loadTemplates = async () => {
   try {
+    const embeddedTemplates = getEmbeddedTemplates()
+    if (embeddedTemplates.length) {
+      templates.value = embeddedTemplates
+      selectedTemplateId.value = embeddedTemplates[0]?.id || ''
+      return
+    }
+
     const indexPayload = await fetchTemplateAsset(
       withBaseUrl('templates/index.json'),
       'json',
